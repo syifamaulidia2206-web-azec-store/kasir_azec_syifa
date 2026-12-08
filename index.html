@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir AZEC STORE - Pringsewu, Lampung</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fdf6f9;
+            color: #2b2126;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #f0dde6;
+            padding: 16px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .brand h1 {
+            font-size: 1.35rem;
+            color: #c2185b;
+            letter-spacing: 0.5px;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            color: #7a636d;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 9px 14px;
+            border: 1px solid #e2c5d2;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            min-width: 240px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #c2185b;
+        }
+
+        .btn-outline {
+            padding: 9px 14px;
+            border: 1px solid #c2185b;
+            background: #fff;
+            color: #c2185b;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: #fce4ec;
+        }
+
+        .btn-primary {
+            padding: 10px 16px;
+            border: none;
+            background: #c2185b;
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #ad1457;
+        }
+
+        .btn-secondary {
+            padding: 10px 16px;
+            border: 1px solid #d5c2ca;
+            background: #f5eef2;
+            color: #3d2f36;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-text {
+            background: none;
+            border: none;
+            color: #c62828;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .add-product-panel {
+            background: #ffffff;
+            border-bottom: 1px solid #f0dde6;
+            padding: 16px 24px;
+        }
+
+        .add-product-panel h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #880e4f;
+        }
+
+        .add-product-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .add-product-form input,
+        .add-product-form select {
+            padding: 9px 12px;
+            border: 1px solid #e2c5d2;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            flex: 1;
+            min-width: 160px;
+            background: #fff;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .pos-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+            padding: 20px 24px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid #e6cbd7;
+            background: #ffffff;
+            color: #5a464f;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: #c2185b;
+            color: #ffffff;
+            border-color: #c2185b;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 14px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #f2e1e8;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(194, 24, 91, 0.08);
+            border-color: #f48fb1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .product-cat {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #ad1457;
+            background: #fce4ec;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .product-sku {
+            font-size: 0.72rem;
+            color: #8c7680;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #c2185b;
+        }
+
+        .cart-section {
+            background: #ffffff;
+            border: 1px solid #f0dde6;
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+            position: sticky;
+            top: 84px;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f4e6ec;
+            margin-bottom: 12px;
+        }
+
+        .cart-header h2 {
+            font-size: 1.1rem;
+        }
+
+        .cart-items {
+            max-height: 280px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #8c7680;
+            font-size: 0.88rem;
+            padding: 28px 10px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #f0e0e7;
+            gap: 8px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .cart-item-sub {
+            font-size: 0.78rem;
+            color: #7a636d;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid #e2c5d2;
+            background: #fff5f8;
+            color: #c2185b;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .qty-val {
+            min-width: 20px;
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .summary-box {
+            border-top: 1px solid #f4e6ec;
+            padding-top: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+        }
+
+        .discount-row input {
+            width: 130px;
+            padding: 6px 8px;
+            border: 1px solid #e2c5d2;
+            border-radius: 6px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .total-row {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #c2185b;
+            margin: 10px 0 14px;
+            padding-top: 8px;
+            border-top: 1px solid #f4e6ec;
+        }
+
+        .payment-method label,
+        .cash-section label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #5a464f;
+        }
+
+        .method-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .method-btn {
+            padding: 8px;
+            border: 1px solid #e2c5d2;
+            background: #fff;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .method-btn.active {
+            background: #fce4ec;
+            border-color: #c2185b;
+            color: #c2185b;
+        }
+
+        .cash-section input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #e2c5d2;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .quick-cash {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .quick-btn {
+            padding: 6px 4px;
+            font-size: 0.76rem;
+            border: 1px solid #e6cbd7;
+            background: #fdf6f9;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quick-btn:hover {
+            background: #fce4ec;
+        }
+
+        .change-box {
+            background: #f9f0f4;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 0.92rem;
+        }
+
+        .change-box strong {
+            font-size: 1rem;
+            color: #1b5e20;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 12px;
+            background: #c2185b;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-checkout:hover:not(:disabled) {
+            background: #ad1457;
+        }
+
+        .btn-checkout:disabled {
+            background: #d8b8c5;
+            cursor: not-allowed;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        .receipt {
+            font-family: monospace;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            background: #fffdfd;
+            border: 1px dashed #c7b2bc;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+        }
+
+        @media (max-width: 900px) {
+            .pos-layout {
+                grid-template-columns: 1fr;
+            }
+            .cart-section {
+                position: static;
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receiptContent, #receiptContent * {
+                visibility: visible;
+            }
+            #receiptContent {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <h1>AZEC STORE</h1>
+            <p>Kasir &amp; Transaksi • Pringsewu, Lampung</p>
+        </div>
+        <div class="header-actions">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari produk, SKU, atau kategori...">
+            </div>
+            <button id="toggleAddProductBtn" class="btn-outline">+ Tambah Produk</button>
+            <button id="resetProductsBtn" class="btn-secondary" title="Kembalikan daftar 30 produk bawaan">Reset Produk</button>
+        </div>
+    </header>
+
+    <section id="addProductPanel" class="add-product-panel hidden">
+        <h3>Tambah Produk Baru</h3>
+        <form id="addProductForm" class="add-product-form">
+            <input type="text" id="newProdName" placeholder="Nama produk (misal: Cushion Matte)" required>
+            <input type="text" id="newProdSku" placeholder="Kode SKU (opsional, misal: AZC-31)">
+            <select id="newProdCat" required>
+                <option value="Skincare">Skincare</option>
+                <option value="Makeup">Makeup</option>
+                <option value="Lip & Cheek">Lip &amp; Cheek</option>
+                <option value="Bodycare">Bodycare</option>
+                <option value="Perfume & Hair">Perfume &amp; Hair</option>
+            </select>
+            <input type="number" id="newProdPrice" placeholder="Harga (Rp)" min="500" step="500" required>
+            <button type="submit" class="btn-primary">Simpan</button>
+            <button type="button" id="cancelAddProductBtn" class="btn-secondary">Batal</button>
+        </form>
+    </section>
+
+    <main class="pos-layout">
+        <section class="catalog-section">
+            <div class="category-tabs" id="categoryTabs">
+                <button class="tab active" data-category="Semua">Semua (30)</button>
+                <button class="tab" data-category="Skincare">Skincare</button>
+                <button class="tab" data-category="Makeup">Makeup</button>
+                <button class="tab" data-category="Lip & Cheek">Lip &amp; Cheek</button>
+                <button class="tab" data-category="Bodycare">Bodycare</button>
+                <button class="tab" data-category="Perfume & Hair">Perfume &amp; Hair</button>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <aside class="cart-section">
+            <div class="cart-header">
+                <h2>Keranjang Transaksi</h2>
+                <button id="clearCartBtn" class="btn-text">Kosongkan</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Belum ada item dipilih. Klik produk di sebelah kiri.</p>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotalText">Rp 0</span>
+                </div>
+                <div class="summary-row discount-row">
+                    <span>Diskon (Rp)</span>
+                    <input type="number" id="discountInput" value="0" min="0" step="1000">
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total Bayar</span>
+                    <span id="totalText">Rp 0</span>
+                </div>
+
+                <div class="payment-method">
+                    <label>Metode Pembayaran</label>
+                    <div class="method-buttons">
+                        <button type="button" class="method-btn active" data-method="Tunai">Tunai</button>
+                        <button type="button" class="method-btn" data-method="QRIS">QRIS</button>
+                        <button type="button" class="method-btn" data-method="Transfer">Transfer</button>
+                    </div>
+                </div>
+
+                <div id="cashSection" class="cash-section">
+                    <label for="cashInput">Uang Diterima (Rp)</label>
+                    <input type="number" id="cashInput" placeholder="Masukkan nominal uang" min="0" step="1000">
+                    <div class="quick-cash">
+                        <button type="button" class="quick-btn" data-amount="20000">20rb</button>
+                        <button type="button" class="quick-btn" data-amount="50000">50rb</button>
+                        <button type="button" class="quick-btn" data-amount="100000">100rb</button>
+                        <button type="button" class="quick-btn" data-amount="150000">150rb</button>
+                        <button type="button" class="quick-btn" id="exactCashBtn">Uang Pas</button>
+                    </div>
+                    <div class="change-box">
+                        <span>Kembalian</span>
+                        <strong id="changeText">Rp 0</strong>
+                    </div>
+                </div>
+
+                <button id="processPaymentBtn" class="btn-checkout" disabled>Proses Pembayaran</button>
+            </div>
+        </aside>
+    </main>
+
+    <div id="receiptModal" class="modal hidden">
+        <div class="modal-content">
+            <div id="receiptContent" class="receipt"></div>
+            <div class="modal-actions">
+                <button id="printReceiptBtn" class="btn-primary">Cetak Struk</button>
+                <button id="closeReceiptBtn" class="btn-secondary">Transaksi Baru</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CATALOG_VERSION = "v3_30items";
+        const defaultProducts = [
+            { id: 1, sku: "AZC-SK01", name: "Facial Wash Gentle Amino", category: "Skincare", price: 32000 },
+            { id: 2, sku: "AZC-SK02", name: "Micellar Water Rose 250ml", category: "Skincare", price: 38000 },
+            { id: 3, sku: "AZC-SK03", name: "Hydrating Toner Centella", category: "Skincare", price: 42000 },
+            { id: 4, sku: "AZC-SK04", name: "Brightening Niacinamide Serum", category: "Skincare", price: 65000 },
+            { id: 5, sku: "AZC-SK05", name: "Acne Calming Salicylic Serum", category: "Skincare", price: 68000 },
+            { id: 6, sku: "AZC-SK06", name: "Ceramide Barrier Moisturizer Gel", category: "Skincare", price: 58000 },
+            { id: 7, sku: "AZC-SK07", name: "Sunscreen UV Shield SPF 50 PA++++", category: "Skincare", price: 54000 },
+            { id: 8, sku: "AZC-SK08", name: "Clay Mask Mugwort Pore Clean", category: "Skincare", price: 46000 },
+            { id: 9, sku: "AZC-SK09", name: "Sheet Mask Collagen Glow (1 Pc)", category: "Skincare", price: 15000 },
+            { id: 10, sku: "AZC-MK01", name: "Cushion Matte High Coverage", category: "Makeup", price: 89000 },
+            { id: 11, sku: "AZC-MK02", name: "Liquid Foundation Velvet Glow", category: "Makeup", price: 78000 },
+            { id: 12, sku: "AZC-MK03", name: "Compact Two Way Cake Powder", category: "Makeup", price: 55000 },
+            { id: 13, sku: "AZC-MK04", name: "Loose Translucent Setting Powder", category: "Makeup", price: 49000 },
+            { id: 14, sku: "AZC-MK05", name: "Liquid Concealer Full Cover", category: "Makeup", price: 42000 },
+            { id: 15, sku: "AZC-MK06", name: "Eyebrow Pomade Waterproof", category: "Makeup", price: 36000 },
+            { id: 16, sku: "AZC-MK07", name: "Eyeliner Pen Smudgeproof Black", category: "Makeup", price: 35000 },
+            { id: 17, sku: "AZC-MK08", name: "Volume Curl Waterproof Mascara", category: "Makeup", price: 48000 },
+            { id: 18, sku: "AZC-MK09", name: "Eyeshadow Palette 9 Shades Nude", category: "Makeup", price: 69000 },
+            { id: 19, sku: "AZC-LC01", name: "Velvet Matte Lip Tint", category: "Lip & Cheek", price: 42000 },
+            { id: 20, sku: "AZC-LC02", name: "Lip Cream Transferproof", category: "Lip & Cheek", price: 47000 },
+            { id: 21, sku: "AZC-LC03", name: "Lip Glaze Plumping Gloss", category: "Lip & Cheek", price: 39000 },
+            { id: 22, sku: "AZC-LC04", name: "Lip Sleeping Mask Berry", category: "Lip & Cheek", price: 34000 },
+            { id: 23, sku: "AZC-LC05", name: "Cream Blush Soft Rose", category: "Lip & Cheek", price: 45000 },
+            { id: 24, sku: "AZC-LC06", name: "Pressed Powder Blush Peach", category: "Lip & Cheek", price: 41000 },
+            { id: 25, sku: "AZC-BC01", name: "Body Lotion Brightening Fragrance", category: "Bodycare", price: 44000 },
+            { id: 26, sku: "AZC-BC02", name: "Body Scrub Coffee & Milk 200g", category: "Bodycare", price: 39000 },
+            { id: 27, sku: "AZC-BC03", name: "Body Serum AHA BHA Glow", category: "Bodycare", price: 52000 },
+            { id: 28, sku: "AZC-PH01", name: "Eau De Parfum Sweet Vanilla 30ml", category: "Perfume & Hair", price: 65000 },
+            { id: 29, sku: "AZC-PH02", name: "Body Mist Floral Bloom 100ml", category: "Perfume & Hair", price: 35000 },
+            { id: 30, sku: "AZC-PH03", name: "Hair Vitamin Serum Argan Oil", category: "Perfume & Hair", price: 37000 }
+        ];
+
+        if (localStorage.getItem("azec_catalog_version") !== CATALOG_VERSION) {
+            localStorage.setItem("azec_products", JSON.stringify(defaultProducts));
+            localStorage.setItem("azec_catalog_version", CATALOG_VERSION);
+        }
+
+        let products = JSON.parse(localStorage.getItem("azec_products")) || [...defaultProducts];
+        let cart = [];
+        let selectedCategory = "Semua";
+        let selectedMethod = "Tunai";
+
+        const productGrid = document.getElementById("productGrid");
+        const categoryTabs = document.getElementById("categoryTabs");
+        const searchInput = document.getElementById("searchInput");
+        const cartItemsEl = document.getElementById("cartItems");
+        const subtotalText = document.getElementById("subtotalText");
+        const discountInput = document.getElementById("discountInput");
+        const totalText = document.getElementById("totalText");
+        const cashSection = document.getElementById("cashSection");
+        const cashInput = document.getElementById("cashInput");
+        const changeText = document.getElementById("changeText");
+        const processPaymentBtn = document.getElementById("processPaymentBtn");
+        const clearCartBtn = document.getElementById("clearCartBtn");
+        const exactCashBtn = document.getElementById("exactCashBtn");
+        const resetProductsBtn = document.getElementById("resetProductsBtn");
+
+        const addProductPanel = document.getElementById("addProductPanel");
+        const toggleAddProductBtn = document.getElementById("toggleAddProductBtn");
+        const cancelAddProductBtn = document.getElementById("cancelAddProductBtn");
+        const addProductForm = document.getElementById("addProductForm");
+
+        const receiptModal = document.getElementById("receiptModal");
+        const receiptContent = document.getElementById("receiptContent");
+        const printReceiptBtn = document.getElementById("printReceiptBtn");
+        const closeReceiptBtn = document.getElementById("closeReceiptBtn");
+
+        function formatRupiah(num) {
+            return "Rp " + Math.max(0, Math.round(num)).toLocaleString("id-ID");
+        }
+
+        function saveProducts() {
+            localStorage.setItem("azec_products", JSON.stringify(products));
+        }
+
+        function updateAllTabCount() {
+            const allTab = categoryTabs.querySelector('[data-category="Semua"]');
+            if (allTab) {
+                allTab.textContent = `Semua (${products.length})`;
+            }
+        }
+
+        function renderProducts() {
+            updateAllTabCount();
+            const keyword = searchInput.value.trim().toLowerCase();
+            const filtered = products.filter((p) => {
+                const matchCat = selectedCategory === "Semua" || p.category === selectedCategory;
+                const matchSearch =
+                    p.name.toLowerCase().includes(keyword) ||
+                    p.category.toLowerCase().includes(keyword) ||
+                    (p.sku && p.sku.toLowerCase().includes(keyword));
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = `<p style="grid-column: 1/-1; color:#7a636d;">Produk tidak ditemukan.</p>`;
+                return;
+            }
+
+            productGrid.innerHTML = filtered
+                .map(
+                    (p) => `
+                <div class="product-card" onclick="addToCart(${p.id})">
+                    <div>
+                        <div class="product-meta">
+                            <span class="product-cat">${escapeHtml(p.category)}</span>
+                            <span class="product-sku">${escapeHtml(p.sku || "")}</span>
+                        </div>
+                        <div class="product-name">${escapeHtml(p.name)}</div>
+                    </div>
+                    <div class="product-price">${formatRupiah(p.price)}</div>
+                </div>
+            `
+                )
+                .join("");
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        window.addToCart = function (productId) {
+            const prod = products.find((p) => p.id === productId);
+            if (!prod) return;
+
+            const existing = cart.find((item) => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+            renderCart();
+        };
+
+        window.updateQty = function (productId, delta) {
+            const idx = cart.findIndex((item) => item.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            renderCart();
+        };
+
+        function getTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const discount = Math.max(0, Number(discountInput.value) || 0);
+            const total = Math.max(0, subtotal - discount);
+            const cashReceived = Number(cashInput.value) || 0;
+            const change = selectedMethod === "Tunai" ? Math.max(0, cashReceived - total) : 0;
+            return { subtotal, discount, total, cashReceived, change };
+        }
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `<p class="empty-cart">Belum ada item dipilih. Klik produk di sebelah kiri.</p>`;
+            } else {
+                cartItemsEl.innerHTML = cart
+                    .map(
+                        (item) => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${escapeHtml(item.name)}</div>
+                            <div class="cart-item-sub">${formatRupiah(item.price)} x ${item.qty} = ${formatRupiah(item.price * item.qty)}</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                            <span class="qty-val">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `
+                    )
+                    .join("");
+            }
+
+            const { subtotal, total, cashReceived, change } = getTotals();
+            subtotalText.textContent = formatRupiah(subtotal);
+            totalText.textContent = formatRupiah(total);
+            changeText.textContent = formatRupiah(change);
+
+            if (cart.length === 0) {
+                processPaymentBtn.disabled = true;
+            } else if (selectedMethod === "Tunai") {
+                processPaymentBtn.disabled = cashReceived < total;
+            } else {
+                processPaymentBtn.disabled = false;
+            }
+        }
+
+        categoryTabs.addEventListener("click", (e) => {
+            if (!e.target.classList.contains("tab")) return;
+            document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+            e.target.classList.add("active");
+            selectedCategory = e.target.dataset.category;
+            renderProducts();
+        });
+
+        searchInput.addEventListener("input", renderProducts);
+        discountInput.addEventListener("input", renderCart);
+        cashInput.addEventListener("input", renderCart);
+
+        document.querySelectorAll(".method-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".method-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                selectedMethod = btn.dataset.method;
+                cashSection.classList.toggle("hidden", selectedMethod !== "Tunai");
+                renderCart();
+            });
+        });
+
+        document.querySelectorAll(".quick-btn[data-amount]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                cashInput.value = Number(btn.dataset.amount);
+                renderCart();
+            });
+        });
+
+        exactCashBtn.addEventListener("click", () => {
+            const { total } = getTotals();
+            cashInput.value = total;
+            renderCart();
+        });
+
+        clearCartBtn.addEventListener("click", () => {
+            cart = [];
+            discountInput.value = 0;
+            cashInput.value = "";
+            renderCart();
+        });
+
+        resetProductsBtn.addEventListener("click", () => {
+            products = [...defaultProducts];
+            saveProducts();
+            renderProducts();
+        });
+
+        toggleAddProductBtn.addEventListener("click", () => {
+            addProductPanel.classList.toggle("hidden");
+        });
+
+        cancelAddProductBtn.addEventListener("click", () => {
+            addProductPanel.classList.add("hidden");
+            addProductForm.reset();
+        });
+
+        addProductForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("newProdName").value.trim();
+            const skuInputVal = document.getElementById("newProdSku").value.trim();
+            const category = document.getElementById("newProdCat").value;
+            const price = Number(document.getElementById("newProdPrice").value);
+
+            if (!name || !category || price <= 0) return;
+
+            const newId = products.length ? Math.max(...products.map((p) => p.id)) + 1 : 1;
+            const sku = skuInputVal || `AZC-${String(newId).padStart(2, "0")}`;
+            products.push({ id: newId, sku, name, category, price });
+            saveProducts();
+            renderProducts();
+            addProductForm.reset();
+            addProductPanel.classList.add("hidden");
+        });
+
+        processPaymentBtn.addEventListener("click", () => {
+            const { subtotal, discount, total, cashReceived, change } = getTotals();
+            const now = new Date();
+            const tanggal = now.toLocaleString("id-ID", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            });
+
+            let lines = [
+                "====================================",
+                "           AZEC STORE               ",
+                "       Pringsewu, Lampung           ",
+                "====================================",
+                `Tanggal : ${tanggal}`,
+                `Bayar   : ${selectedMethod}`,
+                "------------------------------------"
+            ];
+
+            cart.forEach((item) => {
+                lines.push(`${item.name}`);
+                lines.push(`  ${item.qty} x ${formatRupiah(item.price)} = ${formatRupiah(item.qty * item.price)}`);
+            });
+
+            lines.push("------------------------------------");
+            lines.push(`Subtotal   : ${formatRupiah(subtotal)}`);
+            if (discount > 0) {
+                lines.push(`Diskon     : -${formatRupiah(discount)}`);
+            }
+            lines.push(`TOTAL BAYAR: ${formatRupiah(total)}`);
+
+            if (selectedMethod === "Tunai") {
+                lines.push(`Tunai      : ${formatRupiah(cashReceived)}`);
+                lines.push(`Kembalian  : ${formatRupiah(change)}`);
+            }
+
+            lines.push("====================================");
+            lines.push("  Terima kasih sudah berbelanja!    ");
+            lines.push("====================================");
+
+            receiptContent.textContent = lines.join("\n");
+            receiptModal.classList.remove("hidden");
+        });
+
+        printReceiptBtn.addEventListener("click", () => {
+            window.print();
+        });
+
+        closeReceiptBtn.addEventListener("click", () => {
+            receiptModal.classList.add("hidden");
+            cart = [];
+            discountInput.value = 0;
+            cashInput.value = "";
+            renderCart();
+        });
+
+        renderProducts();
+        renderCart();
+    </script>
+</body>
+</html>
